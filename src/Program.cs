@@ -207,7 +207,7 @@ namespace UdonGitFilters
                     return WrapSevenZip("xz");
                 default: // Assume text.
                     PassThrough(inputPeekStream, outputStream);
-                    return false;
+                    return true;
             }
         }
 
