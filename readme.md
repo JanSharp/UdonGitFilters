@@ -25,7 +25,13 @@ In order to use compression seven zip must be installed and the `7z` executable 
 
 ## Git LFS Limitation
 
-Do **not** use git lfs filter extensions for this program because the changes it makes in the `clean` filter won't be undone in the `smudge` filter, causing git lfs to fail the checksum validation after performing a `smudge`, ultimately preventing any checkout of files ran through this program.
+To be clear, this program can be used together with git lfs, the configuration for which is shown in [Usage](#usage).
+
+The downside to having a file running through both the udon git filters as well as git lfs is that I have currently not implemented a wrapper around git lfs's git filter process, which subsequently means git will start a new process for each filtered file one by one after one another, sequentially, which is quite notably slower than the git filter process feature.
+
+If one is familiar with git lfs, one might be aware of git lfs providing its own filter extensions feature. One might think that the udon git filters should be put in there rather than piping the output of each filter into the next. Unfortunately however git lfs's implementation of their filter extensions requires `clean` and `smudge` round trips to result in perfectly identical output.
+
+In my (not so humble) opinion, this requirement makes git lfs's filter extension feature rather useless. The kinds of filters I can think of do not have identical output in `clean` `smudge` round trips. Neither do the udon git filters - and it's impossible for them to - therefore the git lfs filter extension feature cannot be used.
 
 ## Dotnet
 
